@@ -122,7 +122,6 @@ class _CyberButtonState extends State<CyberButton> {
           },
           child: GestureDetector(
             onTap: () {
-              AudioHelper.playClick();
               widget.onPressed();
             },
             child: AnimatedContainer(
@@ -135,7 +134,7 @@ class _CyberButtonState extends State<CyberButton> {
                     ? LinearGradient(
                         colors: isDark
                             ? [startColor, endColor]
-                            : [const Color(0xFF1C1917), const Color(0xFF854D0E), const Color(0xFF78350F)],
+                            : [const Color(0xFF1D4ED8), const Color(0xFF2563EB), const Color(0xFF0284C7)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       )
@@ -156,7 +155,7 @@ class _CyberButtonState extends State<CyberButton> {
                     BoxShadow(
                       color: isDark 
                           ? startColor.withOpacity(_isHovered ? 0.35 : 0.2)
-                          : const Color(0xFF78350F).withOpacity(_isHovered ? 0.22 : 0.12),
+                          : AppColors.primary.withOpacity(_isHovered ? 0.3 : 0.15),
                       blurRadius: _isHovered ? 16 : 8,
                       offset: const Offset(0, 4),
                     ),
@@ -216,7 +215,6 @@ class _RotatingHologramRingState extends State<RotatingHologramRing>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final color = widget.color ?? AppColors.primary;
 
     return SizedBox(
       width: widget.width,
@@ -457,8 +455,8 @@ class GlowText extends StatelessWidget {
     return ShaderMask(
       shaderCallback: (bounds) => LinearGradient(
         colors: isDark
-            ? [AppColors.primary, AppColors.secondary, const Color(0xFFFBBF24)]
-            : [const Color(0xFF1C1917), const Color(0xFF854D0E), const Color(0xFF78350F)],
+            ? [AppColors.primary, AppColors.secondary, const Color(0xFF60A5FA)]
+            : [const Color(0xFF1E40AF), const Color(0xFF2563EB), const Color(0xFF0284C7)],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ).createShader(bounds),

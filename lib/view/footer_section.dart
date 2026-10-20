@@ -7,7 +7,6 @@ import 'package:portfolio/utils/app_colors.dart';
 import 'package:portfolio/view/components/cyber_panel.dart';
 import 'package:provider/provider.dart';
 import 'package:portfolio/utils/cursor_provider.dart';
-import 'package:portfolio/utils/audio_helper.dart';
 
 class FooterSection extends StatelessWidget {
   const FooterSection({super.key});
@@ -21,7 +20,6 @@ class FooterSection extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 60, horizontal: 25),
       child: Column(
         children: [
-          // Elegant gradient divider
           Container(
             height: 1,
             width: double.infinity,
@@ -71,13 +69,13 @@ class FooterSection extends StatelessWidget {
     );
   }
 
-  Widget _buildSocialIcon(IconData icon, String url, bool isDark) {
+  Widget _buildSocialIcon(dynamic icon, String url, bool isDark) {
     return _SocialIcon(icon: icon, url: url, isDark: isDark);
   }
 }
 
 class _SocialIcon extends StatefulWidget {
-  final IconData icon;
+  final dynamic icon;
   final String url;
   final bool isDark;
 
@@ -107,23 +105,28 @@ class _SocialIconState extends State<_SocialIcon> {
           },
           child: GestureDetector(
             onTap: () {
-              AudioHelper.playClick();
               _launchURL(widget.url);
             },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              transform: Matrix4.identity()..scale(isHovered ? 1.1 : 1.0),
+              transform: Matrix4.identity()..translate(0.0, isHovered ? -3.0 : 0.0),
               child: CyberPanel(
                 cutSize: 0,
                 isGlowEnabled: isHovered,
                 borderWidth: isHovered ? 1.5 : 1.0,
                 color: isHovered ? strokeColor : strokeColor.withOpacity(0.3),
                 padding: const EdgeInsets.all(12),
-                child: Icon(
-                  widget.icon,
-                  color: isHovered ? AppColors.primary : (widget.isDark ? Colors.white60 : Colors.black54),
-                  size: 18,
-                ),
+                child: widget.icon is FaIconData
+                    ? FaIcon(
+                        widget.icon as FaIconData,
+                        color: isHovered ? AppColors.primary : (widget.isDark ? Colors.white60 : Colors.black54),
+                        size: 18,
+                      )
+                    : Icon(
+                        widget.icon as IconData?,
+                        color: isHovered ? AppColors.primary : (widget.isDark ? Colors.white60 : Colors.black54),
+                        size: 18,
+                      ),
               ),
             ),
           ),

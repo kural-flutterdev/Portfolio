@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:portfolio/utils/app_colors.dart';
+import '../../utils/app_colors.dart';
 
 class AnimatedBackground extends StatefulWidget {
   final bool isDark;
@@ -14,7 +14,6 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   final List<AuroraBlob> _blobs = [];
-  final Random _random = Random();
 
   @override
   void initState() {
@@ -24,23 +23,23 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
       duration: const Duration(seconds: 40),
     )..repeat();
 
-    // Generate 3 organic floating aurora blobs (Amber, Champagne, Rich Gold)
+    // Generate 3 organic floating aurora blobs (Royal Blue, Sky Cyan, Electric Azure)
     _blobs.add(AuroraBlob(
-      color: const Color(0xFFE2B659), // Amber Gold
+      color: AppColors.primary, // Royal Blue
       position: const Offset(0.2, 0.3),
       radius: 300.0,
       speed: 0.03,
       angle: 0.0,
     ));
     _blobs.add(AuroraBlob(
-      color: const Color(0xFFC5A880), // Champagne Sand
+      color: AppColors.secondary, // Sky Cyan
       position: const Offset(0.8, 0.2),
       radius: 350.0,
       speed: 0.02,
       angle: pi / 2,
     ));
     _blobs.add(AuroraBlob(
-      color: const Color(0xFFD97706), // Rich Amber Accent
+      color: AppColors.accent, // Electric Azure
       position: const Offset(0.5, 0.7),
       radius: 320.0,
       speed: 0.025,

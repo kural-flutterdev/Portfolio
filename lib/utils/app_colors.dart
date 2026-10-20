@@ -2,36 +2,36 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
-  // Premium Modern Creative Gradient Accents (Amber Gold & Bronze)
-  static const Color primary = Color(0xFFE2B659); // Amber Gold
-  static const Color secondary = Color(0xFFC5A880); // Champagne Sand
-  static const Color accent = Color(0xFFD97706); // Rich Amber
+  // Premium Modern Creative Blue Theme Accents (Royal Blue & Cyan)
+  static const Color primary = Color(0xFF2563EB); // Vibrant Royal / Sapphire Blue
+  static const Color secondary = Color(0xFF38BDF8); // Sky Cyan Accent
+  static const Color accent = Color(0xFF0284C7); // Rich Electric Blue / Azure
   
-  // Dark Theme Colors (Deep Midnight Obsidian)
-  static const Color darkBg = Color(0xFF0C0C0E);
-  static const Color darkSurface = Color(0xFF131316);
-  static const Color darkCard = Color(0xFF19191C);
-  static const Color darkText = Color(0xFFFDFBF7); // Warm white
-  static const Color darkTextDim = Color(0xFF9CA3AF);
+  // Dark Theme Colors (Deep Midnight Obsidian Navy)
+  static const Color darkBg = Color(0xFF0B1120); // Deep Midnight Navy
+  static const Color darkSurface = Color(0xFF0F172A); // Slate Dark Navy Surface
+  static const Color darkCard = Color(0xFF1E293B); // Dark Navy Card
+  static const Color darkText = Color(0xFFF8FAFC); // Ice White text
+  static const Color darkTextDim = Color(0xFF94A3B8); // Soft Slate text
   
-  // Light Theme Colors (Sleek Modern Cream/Stone)
-  static const Color lightBg = Color(0xFFFAF8F5);
-  static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightCard = Color(0xFFF5F2EC);
-  static const Color lightText = Color(0xFF1C1917); // Stone dark text
-  static const Color lightTextDim = Color(0xFF78716C);
+  // Light Theme Colors (Clean Soft Blue Shade & Navy Slate)
+  static const Color lightBg = Color(0xFFEEF4FC); // Soft Light Blue Tint Canvas
+  static const Color lightSurface = Color(0xFFF8FAFC); // Ice White Surface with Blue Tint
+  static const Color lightCard = Color(0xFFE2EBF6); // Soft Light Blue Card Shade
+  static const Color lightText = Color(0xFF0F172A); // Deep Navy Slate Text
+  static const Color lightTextDim = Color(0xFF475569); // Muted Slate Blue Text
 
   // Reusable Glassmorphism Decoration
   static BoxDecoration glassDecoration({bool isDark = true}) {
     return BoxDecoration(
       color: isDark 
-        ? const Color(0xFF131316).withOpacity(0.5) 
-        : Colors.white.withOpacity(0.5),
+        ? const Color(0xFF0F172A).withOpacity(0.5) 
+        : const Color(0xFFFFFFFF).withOpacity(0.65),
       borderRadius: BorderRadius.circular(24),
       border: Border.all(
         color: isDark 
-            ? AppColors.primary.withOpacity(0.12) 
-            : AppColors.primary.withOpacity(0.25),
+        ? AppColors.primary.withOpacity(0.18) 
+        : AppColors.primary.withOpacity(0.3),
       ),
     );
   }
@@ -58,7 +58,7 @@ final ThemeData lightTheme = ThemeData(
     elevation: 0,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(24),
-      side: BorderSide(color: Colors.black.withOpacity(0.05)),
+      side: BorderSide(color: AppColors.primary.withOpacity(0.1)),
     ),
   ),
 );
@@ -84,7 +84,7 @@ final ThemeData darkTheme = ThemeData(
     elevation: 0,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(24),
-      side: BorderSide(color: Colors.white.withOpacity(0.04)),
+      side: BorderSide(color: Colors.white.withOpacity(0.05)),
     ),
   ),
 );

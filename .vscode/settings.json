@@ -1,4 +1,5 @@
 {
     "java.configuration.updateBuildConfiguration": "interactive",
-    "cmake.sourceDirectory": "D:/flutter/portfolio/linux"
+    "cmake.sourceDirectory": "D:/flutter/portfolio/linux",
+    "cmake.ignoreCMakeListsMissing": true
 }

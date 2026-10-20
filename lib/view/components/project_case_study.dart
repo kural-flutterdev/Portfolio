@@ -2,7 +2,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:portfolio/utils/app_colors.dart';
-import 'package:portfolio/utils/audio_helper.dart';
 import 'package:portfolio/utils/cursor_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -75,16 +74,26 @@ class ProjectCaseStudy extends StatelessWidget {
         "Designed vector-based circular theme wipes executing in less than 200ms.",
         "Achieved 100% responsive resizing spanning mobile screens through ultra-wide desktop monitors."
       ];
+    } else if (title.contains("Muscle") || title.contains("Metric") || title.contains("Gym")) {
+      category = "FITNESS & GYM PROGRESS TRACKER";
+      tech = ["Flutter", "Hive DB", "Provider", "FlChart", "OCR & PDF"];
+      architecture = "Designed using Clean Architecture layer separation to isolate domain business rules, workout logs, PR estimation engines, and local database stores. Employs Provider for reactive state orchestration and Hive key-value boxes for high-speed offline data storage.";
+      designChoices = "Utilizes a high-contrast dark neon obsidian gym aesthetic engineered for dim fitness environments. Features dynamic PR celebration cues, intuitive set-and-rep loggers, and rich progressive overload strength charts.";
+      achievements = [
+        "Architected an offline-first Hive storage pipeline for high-speed logging of sets, reps, and weights.",
+        "Engineered automated One-Rep Max (1RM) calculations and personal record (PR) milestone alerts.",
+        "Built interactive workout volume analytics and muscle group training frequency heatmaps.",
+        "Integrated OCR and PDF import services for scanning physical workout logs directly into digital metrics."
+      ];
     } else {
-      category = "FITNESS & WELLNESS APP";
-      tech = ["Flutter", "HealthKit API", "Provider", "Local Database"];
-      architecture = "Designed using Clean Architecture layer separation to isolate domain business rules, exercise repositories, and local database stores. Step count metrics synchronize reactively in background threads utilizing native platform channel listeners (iOS HealthKit and Android Google Fit).";
-      designChoices = "Utilizes high-contrast dark neon obsidian surfaces and typography to minimize eye strain during evening runs or dim gym environments. Visual cards feature neon gold outline highlights that pop organically.";
+      category = "MOBILE APPLICATION";
+      tech = ["Flutter", "Dart", "Provider", "Local Database"];
+      architecture = "Designed using Clean Architecture layer separation to isolate domain business rules, repositories, and local database stores.";
+      designChoices = "Utilizes high-contrast dark neon surfaces and typography to minimize eye strain and maximize readability.";
       achievements = [
         "Constructed offline-first database caching layer synchronizing automatically when online.",
-        "Engineered background service threads that update steps statistics with minimal battery footprint.",
-        "Created custom canvas-drawn exercise rings that fill dynamically matching step completion thresholds.",
-        "Integrated custom localized push reminders motivating users for daily workouts."
+        "Engineered background service threads with minimal battery footprint.",
+        "Created custom canvas-drawn animations and dynamic threshold metrics."
       ];
     }
 
@@ -92,7 +101,7 @@ class ProjectCaseStudy extends StatelessWidget {
         ? AppColors.primary.withOpacity(0.18) 
         : AppColors.primary.withOpacity(0.35);
     final Color backgroundFill = isDark 
-        ? const Color(0xFF0C0C0E).withOpacity(0.9) 
+        ? AppColors.darkBg.withOpacity(0.9) 
         : Colors.white.withOpacity(0.92);
 
     return BackdropFilter(
@@ -249,7 +258,6 @@ class ProjectCaseStudy extends StatelessWidget {
           onExit: (_) => cursorProvider.setHovering(false),
           child: GestureDetector(
             onTap: () async {
-              AudioHelper.playClick();
               final uri = Uri.parse(url);
               if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
                 throw 'Could not launch $url';
@@ -303,7 +311,6 @@ class ProjectCaseStudy extends StatelessWidget {
           onExit: (_) => cursorProvider.setHovering(false),
           child: GestureDetector(
             onTap: () {
-              AudioHelper.playClick();
               cursorProvider.setHovering(false);
               Navigator.pop(context);
             },

@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:portfolio/utils/app_colors.dart';
@@ -53,14 +54,14 @@ class _ExperienceTimeline extends StatelessWidget {
         "company": "Mission Invictus",
         "role": "Flutter Developer Intern",
         "period": "Mar 2026 - Present",
-        "desc": "Collaborating remotely to build and enhance real-world mobile applications using Flutter.",
+        "desc": "Collaborating to build and enhance production Flutter mobile applications, implementing scalable UI architectures and state management.",
         "cert": AppUrls.missionInvictus,
         "isCurrent": true,
       },
       {
-        "company": "Yellow Boards Pvt Ltd",
+        "company": "Yellowboard Private Limited",
         "role": "Flutter Developer Intern",
-        "period": "Nov 2024 - May 2025",
+        "period": "Feb 2025 - May 2025",
         "desc": "Built and maintained cross-platform mobile applications using Flutter. Focused on developing responsive UIs and integrating core features for startup products.",
         "cert": AppUrls.yellowBoards,
         "isCurrent": false,

@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:portfolio/utils/app_colors.dart';
 import 'package:portfolio/utils/app_urls.dart';
 import 'package:portfolio/utils/theme_provider.dart';
-import 'package:portfolio/utils/audio_helper.dart';
 import 'package:portfolio/utils/cursor_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -44,7 +43,7 @@ class GlassyDrawer extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
         child: Container(
           decoration: BoxDecoration(
-            color: (isDark ? const Color(0xFF0C0C0E) : const Color(0xFFFAF8F5)).withOpacity(0.9),
+            color: (isDark ? AppColors.darkBg : AppColors.lightBg).withOpacity(0.9),
             border: Border(
               right: BorderSide(
                 color: isDark 
@@ -127,13 +126,6 @@ class GlassyDrawer extends StatelessWidget {
                       isDark, 
                       () => _launch(AppUrls.weatherAppDeployed)
                     ),
-                    _buildExternalDrawerItem(
-                      context, 
-                      FontAwesomeIcons.heartPulse, 
-                      "BetterME App", 
-                      isDark, 
-                      () => _launch(AppUrls.BetterMEAPK)
-                    ),
                   ],
                 ),
               ),
@@ -153,14 +145,7 @@ class GlassyDrawer extends StatelessWidget {
                         letterSpacing: 1.5,
                       ),
                     ),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _SoundToggle(isDark: isDark),
-                        const SizedBox(width: 16),
-                        _buildThemeToggle(themeProvider, isDark),
-                      ],
-                    ),
+                    _buildThemeToggle(themeProvider, isDark),
                   ],
                 ),
               ),
@@ -262,7 +247,6 @@ class GlassyDrawer extends StatelessWidget {
               ],
             ),
             onTap: () {
-              AudioHelper.playClick();
               cursorProvider.setHovering(false);
               onTap();
             },
@@ -274,7 +258,7 @@ class GlassyDrawer extends StatelessWidget {
   }
 
   Widget _buildExternalDrawerItem(
-      BuildContext context, IconData icon, String title, bool isDark, VoidCallback onTap) {
+      BuildContext context, dynamic icon, String title, bool isDark, VoidCallback onTap) {
     return Consumer<CursorProvider>(
       builder: (context, cursorProvider, child) {
         return MouseRegion(
@@ -282,11 +266,17 @@ class GlassyDrawer extends StatelessWidget {
           onExit: (_) => cursorProvider.setHovering(false),
           child: ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 0),
-            leading: Icon(
-              icon, 
-              color: AppColors.primary, 
-              size: 15,
-            ),
+            leading: icon is FaIconData
+                ? FaIcon(
+                    icon, 
+                    color: AppColors.primary, 
+                    size: 15,
+                  )
+                : Icon(
+                    icon as IconData?, 
+                    color: AppColors.primary, 
+                    size: 15,
+                  ),
             title: Text(
               title,
               style: GoogleFonts.inter(
@@ -301,7 +291,6 @@ class GlassyDrawer extends StatelessWidget {
               size: 14,
             ),
             onTap: () {
-              AudioHelper.playClick();
               cursorProvider.setHovering(false);
               onTap();
             },
@@ -321,7 +310,6 @@ class GlassyDrawer extends StatelessWidget {
           onExit: (_) => cursorProvider.setHovering(false),
           child: GestureDetector(
             onTap: () {
-              AudioHelper.playClick();
               themeProvider.toggleTheme();
             },
             child: AnimatedContainer(
@@ -331,8 +319,8 @@ class GlassyDrawer extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(30),
                 color: isDark 
-                    ? const Color(0xFF1E1E22) 
-                    : const Color(0xFFE2E2E9),
+                    ? const Color(0xFF1E293B) 
+                    : const Color(0xFFDCE6F2),
                 border: Border.all(
                   color: isDark 
                       ? Colors.white.withOpacity(0.08) 
@@ -396,48 +384,6 @@ class GlassyDrawer extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-class _SoundToggle extends StatefulWidget {
-  final bool isDark;
-  const _SoundToggle({required this.isDark});
-
-  @override
-  State<_SoundToggle> createState() => _SoundToggleState();
-}
-
-class _SoundToggleState extends State<_SoundToggle> {
-  @override
-  Widget build(BuildContext context) {
-    final cursorProvider = Provider.of<CursorProvider>(context, listen: false);
-    final isSound = AudioHelper.isSoundEnabled;
-
-    return MouseRegion(
-      onEnter: (_) => cursorProvider.setHovering(true),
-      onExit: (_) => cursorProvider.setHovering(false),
-      child: IconButton(
-        padding: EdgeInsets.zero,
-        constraints: const BoxConstraints(),
-        onPressed: () {
-          setState(() {
-            AudioHelper.isSoundEnabled = !AudioHelper.isSoundEnabled;
-          });
-          AudioHelper.playClick();
-        },
-        icon: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          child: Icon(
-            isSound ? Icons.volume_up_rounded : Icons.volume_off_rounded,
-            key: ValueKey<bool>(isSound),
-            color: widget.isDark 
-                ? (isSound ? AppColors.primary : Colors.white30) 
-                : (isSound ? AppColors.primary : Colors.black26),
-            size: 18,
-          ),
-        ),
-      ),
     );
   }
 }
