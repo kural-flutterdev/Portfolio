@@ -106,30 +106,35 @@ class ProjectCaseStudy extends StatelessWidget {
 
     return BackdropFilter(
       filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-      child: Container(
-        padding: EdgeInsets.fromLTRB(
-          isWeb ? 60 : 20, 
-          30, 
-          isWeb ? 60 : 20, 
-          isWeb ? 50 : 30
-        ),
-        decoration: BoxDecoration(
-          color: backgroundFill,
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(32),
-            topRight: Radius.circular(32),
+      child: SafeArea(
+        top: false,
+        child: Container(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.9,
           ),
-          border: Border(
-            top: BorderSide(color: strokeColor, width: 1.5),
-            left: BorderSide(color: strokeColor, width: 0.5),
-            right: BorderSide(color: strokeColor, width: 0.5),
+          padding: EdgeInsets.fromLTRB(
+            isWeb ? 60 : 20, 
+            24, 
+            isWeb ? 60 : 20, 
+            isWeb ? 40 : 24
           ),
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
+          decoration: BoxDecoration(
+            color: backgroundFill,
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(32),
+              topRight: Radius.circular(32),
+            ),
+            border: Border(
+              top: BorderSide(color: strokeColor, width: 1.5),
+              left: BorderSide(color: strokeColor, width: 0.5),
+              right: BorderSide(color: strokeColor, width: 0.5),
+            ),
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
               // Header Drag Handle indicator
               Center(
                 child: Container(
@@ -246,6 +251,7 @@ class ProjectCaseStudy extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

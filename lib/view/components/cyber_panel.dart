@@ -83,6 +83,7 @@ class CyberButton extends StatefulWidget {
   final Color? color;
   final double cutSize; // Kept for signature compatibility
   final bool filled;
+  final EdgeInsetsGeometry? padding;
 
   const CyberButton({
     super.key,
@@ -91,6 +92,7 @@ class CyberButton extends StatefulWidget {
     this.color,
     this.cutSize = 12.0,
     this.filled = false,
+    this.padding,
   });
 
   @override
@@ -162,7 +164,7 @@ class _CyberButtonState extends State<CyberButton> {
                 ],
               ),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 15),
+                padding: widget.padding ?? const EdgeInsets.symmetric(horizontal: 26, vertical: 15),
                 child: widget.child,
               ),
             ),
@@ -386,7 +388,7 @@ class _CyberStatusBadgeState extends State<CyberStatusBadge>
       animation: _controller,
       builder: (context, child) {
         return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
             color: color.withOpacity(0.06),
             borderRadius: BorderRadius.circular(30),
@@ -399,28 +401,32 @@ class _CyberStatusBadgeState extends State<CyberStatusBadge>
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 7,
-                height: 7,
+                width: 6,
+                height: 6,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: color,
                   boxShadow: [
                     BoxShadow(
                       color: color.withOpacity(_controller.value),
-                      blurRadius: 5,
-                      spreadRadius: 1.5,
+                      blurRadius: 4,
+                      spreadRadius: 1.0,
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              Text(
-                widget.label,
-                style: GoogleFonts.inter(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? Colors.white : Colors.black87,
-                  letterSpacing: 0.3,
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  widget.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? Colors.white : Colors.black87,
+                    letterSpacing: 0.2,
+                  ),
                 ),
               ),
             ],
@@ -476,6 +482,7 @@ class CreativeSectionHeader extends StatelessWidget {
   final String category;
   final String title;
   final bool isDark;
+  final Widget? trailing;
 
   const CreativeSectionHeader({
     super.key,
@@ -483,52 +490,72 @@ class CreativeSectionHeader extends StatelessWidget {
     required this.category,
     required this.title,
     required this.isDark,
+    this.trailing,
   });
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final isWeb = width > 600;
+    final double titleFontSize = isWeb ? 32.0 : (width < 380 ? 24.0 : 28.0);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Monospace section number
-            Text(
-              "// $number",
-              style: GoogleFonts.spaceMono(
-                color: AppColors.primary,
-                fontSize: 11,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1.0,
+            Flexible(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // Monospace section number
+                  Text(
+                    "// $number",
+                    style: GoogleFonts.spaceMono(
+                      color: AppColors.primary,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  // Minimal bullet dot separator
+                  Container(
+                    width: 4,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withOpacity(0.5),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  // Monospace category tag
+                  Flexible(
+                    child: Text(
+                      category.toUpperCase(),
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.spaceMono(
+                        color: isDark ? Colors.white60 : Colors.black54,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: width < 380 ? 1.0 : 2.0,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(width: 8),
-            // Minimal bullet dot separator
-            Container(
-              width: 4,
-              height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.5),
-                shape: BoxShape.circle,
-              ),
-            ),
-            const SizedBox(width: 8),
-            // Monospace category tag
-            Text(
-              category.toUpperCase(),
-              style: GoogleFonts.spaceMono(
-                color: isDark ? Colors.white60 : Colors.black54,
-                fontSize: 10,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 2.0,
-              ),
-            ),
+            if (trailing != null) ...[
+              const SizedBox(width: 8),
+              trailing!,
+            ],
           ],
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: isWeb ? 8 : 4),
         // Section Title with creative colored period
         RichText(
           text: TextSpan(
@@ -537,7 +564,7 @@ class CreativeSectionHeader extends StatelessWidget {
                 text: title,
                 style: GoogleFonts.playfairDisplay(
                   color: isDark ? Colors.white : AppColors.lightText,
-                  fontSize: 32,
+                  fontSize: titleFontSize,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.5,
                 ),
@@ -546,7 +573,7 @@ class CreativeSectionHeader extends StatelessWidget {
                 text: '.',
                 style: GoogleFonts.playfairDisplay(
                   color: AppColors.primary,
-                  fontSize: 32,
+                  fontSize: titleFontSize,
                   fontWeight: FontWeight.w900,
                 ),
               ),

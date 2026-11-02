@@ -131,22 +131,25 @@ class GlassyDrawer extends StatelessWidget {
               ),
               
               // Theme & Sound Toggle Panel
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "SETTINGS",
-                      style: GoogleFonts.spaceMono(
-                        color: isDark ? AppColors.darkTextDim : AppColors.lightTextDim,
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
+              SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "SETTINGS",
+                        style: GoogleFonts.spaceMono(
+                          color: isDark ? AppColors.darkTextDim : AppColors.lightTextDim,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1.5,
+                        ),
                       ),
-                    ),
-                    _buildThemeToggle(themeProvider, isDark),
-                  ],
+                      _buildThemeToggle(themeProvider, isDark),
+                    ],
+                  ),
                 ),
               ),
             ],

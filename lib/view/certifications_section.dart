@@ -40,23 +40,23 @@ class CertificationsSection extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: isWeb ? 100 : 25,
-        vertical: 80,
+        horizontal: isWeb ? 100 : (width < 380 ? 16 : 20),
+        vertical: isWeb ? 80 : 20,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionHeader(isDark),
-          const SizedBox(height: 50),
+          SizedBox(height: isWeb ? 40 : 16),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: certs.length,
             gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: isWeb ? 400 : 500,
-              mainAxisSpacing: 20,
-              crossAxisSpacing: 20,
-              mainAxisExtent: isWeb ? 100 : 90,
+              mainAxisSpacing: isWeb ? 20 : 14,
+              crossAxisSpacing: isWeb ? 20 : 14,
+              mainAxisExtent: isWeb ? 100 : 85,
             ),
             itemBuilder: (context, index) {
               final c = certs[index];

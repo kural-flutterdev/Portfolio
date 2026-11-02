@@ -17,14 +17,14 @@ class AboutSection extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: isWeb ? 100 : 25,
-        vertical: 80,
+        horizontal: isWeb ? 100 : (width < 380 ? 16 : 20),
+        vertical: isWeb ? 80 : 20,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionHeader(isDark),
-          const SizedBox(height: 50),
+          SizedBox(height: isWeb ? 50 : 16),
           if (isWeb)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,6 +108,7 @@ class AboutSection extends StatelessWidget {
   }
 
   Widget _buildBentoGrid(bool isDark, bool isWeb) {
+    final double gap = isWeb ? 20 : 12;
     return Column(
       children: [
         Row(
@@ -117,19 +118,21 @@ class AboutSection extends StatelessWidget {
               "Months Exp", 
               Icons.timeline_rounded, 
               isDark,
+              isWeb: isWeb,
               child: const _HoverWave(),
             )),
-            const SizedBox(width: 20),
+            SizedBox(width: gap),
             Expanded(child: _buildBentoCard(
               "15+", 
               "Projects", 
               Icons.rocket_launch_rounded, 
               isDark,
+              isWeb: isWeb,
               child: _buildProjectMiniChart(),
             )),
           ],
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: gap),
         Row(
           children: [
             Expanded(child: _buildBentoCard(
@@ -137,14 +140,16 @@ class AboutSection extends StatelessWidget {
               "Tools", 
               Icons.build_circle_outlined, 
               isDark,
+              isWeb: isWeb,
               child: _buildToolAvatars(isDark),
             )),
-            const SizedBox(width: 20),
+            SizedBox(width: gap),
             Expanded(child: _buildBentoCard(
               "5+", 
               "Certs", 
               Icons.verified_user_outlined, 
               isDark,
+              isWeb: isWeb,
               child: const _HoverGauge(),
             )),
           ],
@@ -153,10 +158,10 @@ class AboutSection extends StatelessWidget {
     );
   }
 
-  Widget _buildBentoCard(String val, String label, IconData icon, bool isDark, {required Widget child}) {
+  Widget _buildBentoCard(String val, String label, IconData icon, bool isDark, {required Widget child, bool isWeb = true}) {
     return CyberPanel(
       cutSize: 0,
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(isWeb ? 16 : 12),
       drawTechMarks: false,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -164,28 +169,28 @@ class AboutSection extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Icon(icon, color: AppColors.primary, size: 22),
+              Icon(icon, color: AppColors.primary, size: isWeb ? 22 : 18),
               Text(
                 val,
                 style: GoogleFonts.playfairDisplay(
-                  fontSize: 22,
+                  fontSize: isWeb ? 22 : 18,
                   fontWeight: FontWeight.w900,
                   color: isDark ? AppColors.darkText : AppColors.lightText,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Text(
             label,
             style: GoogleFonts.inter(
-              fontSize: 11,
+              fontSize: isWeb ? 11 : 10,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
               color: isDark ? AppColors.darkTextDim : AppColors.lightTextDim,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           SizedBox(
             height: 40,
             child: Center(child: child),
@@ -402,12 +407,15 @@ class _HoverWaveState extends State<_HoverWave> {
                 border: Border.all(color: AppColors.primary.withOpacity(0.2)),
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: Text(
-                "Nov 2024 - May 2025: Intern @ GUVI",
-                style: GoogleFonts.spaceMono(
-                  fontSize: 8,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  "Nov 2024 - May 2025: Intern @ GUVI",
+                  style: GoogleFonts.spaceMono(
+                    fontSize: 8,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
             ),

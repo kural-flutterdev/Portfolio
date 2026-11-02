@@ -20,10 +20,10 @@ class HeaderSection extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final isWide = width > 900;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final horizontal = width > 1300 ? 112.0 : (isWide ? 72.0 : 24.0);
+    final horizontal = width > 1300 ? 112.0 : (isWide ? 72.0 : (width < 380 ? 16.0 : 20.0));
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(horizontal, isWide ? 78 : 42, horizontal, 72),
+      padding: EdgeInsets.fromLTRB(horizontal, isWide ? 78 : 28, horizontal, isWide ? 72 : 28),
       child: Column(
         children: [
           if (isWide)
@@ -32,15 +32,15 @@ class HeaderSection extends StatelessWidget {
               children: [
                 Expanded(flex: 6, child: _intro(context, isDark, isWide)),
                 const SizedBox(width: 48),
-                Expanded(flex: 4, child: _portrait(isDark, true)),
+                Expanded(flex: 4, child: _portrait(context, isDark, true)),
               ],
             )
           else ...[
-            _portrait(isDark, false),
-            const SizedBox(height: 38),
+            _portrait(context, isDark, false),
+            const SizedBox(height: 20),
             _intro(context, isDark, false),
           ],
-          const SizedBox(height: 54),
+          SizedBox(height: isWide ? 48 : 24),
           _quickFacts(context, isDark, isWide),
         ],
       ),
@@ -71,15 +71,24 @@ class HeaderSection extends StatelessWidget {
                 height: 7,
                 decoration: const BoxDecoration(color: Color(0xFF10B981), shape: BoxShape.circle),
               ),
-              const SizedBox(width: 9),
-              Text(
-                'OPEN TO NEW OPPORTUNITIES',
-                style: GoogleFonts.inter(color: AppColors.primary, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.05),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  'OPEN TO NEW OPPORTUNITIES',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(
+                    color: AppColors.primary,
+                    fontSize: MediaQuery.of(context).size.width < 380 ? 9.0 : 10.0,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: MediaQuery.of(context).size.width < 380 ? 0.6 : 0.9,
+                  ),
+                ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 26),
+        SizedBox(height: isWide ? 26 : 14),
         Text('Hello, I’m Kuralarasu.', textAlign: textAlign,
           style: GoogleFonts.inter(color: muted, fontSize: isWide ? 18 : 15, fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
@@ -88,10 +97,10 @@ class HeaderSection extends StatelessWidget {
           textAlign: textAlign,
           style: GoogleFonts.playfairDisplay(
             color: ink,
-            fontSize: isWide ? 60 : 42,
+            fontSize: isWide ? 60 : (MediaQuery.of(context).size.width < 380 ? 34 : 40),
             fontWeight: FontWeight.w800,
-            height: 1.08,
-            letterSpacing: -1.5,
+            height: 1.1,
+            letterSpacing: -1.0,
           ),
         ),
         const SizedBox(height: 20),
@@ -166,12 +175,16 @@ class HeaderSection extends StatelessWidget {
     );
   }
 
-  Widget _portrait(bool isDark, bool isWide) {
+  Widget _portrait(BuildContext context, bool isDark, bool isWide) {
+    final width = MediaQuery.of(context).size.width;
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
+    final targetWidth = isWide ? 390.0 : (width - (width < 380 ? 32.0 : 40.0) - 20.0).clamp(200.0, 280.0);
+    final targetHeight = targetWidth * (isWide ? (440.0 / 390.0) : (320.0 / 280.0));
+
     return Center(
       child: SizedBox(
-        width: isWide ? 390 : 280,
-        height: isWide ? 440 : 320,
+        width: targetWidth,
+        height: targetHeight,
         child: Stack(
           clipBehavior: Clip.none,
           children: [
@@ -215,6 +228,7 @@ class HeaderSection extends StatelessWidget {
   }
 
   Widget _quickFacts(BuildContext context, bool isDark, bool isWide) {
+    final width = MediaQuery.of(context).size.width;
     final border = isDark ? Colors.white.withOpacity(.08) : AppColors.primary.withOpacity(.12);
     final muted = isDark ? AppColors.darkTextDim : AppColors.lightTextDim;
     final facts = [
@@ -224,7 +238,7 @@ class HeaderSection extends StatelessWidget {
     ];
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: isWide ? 28 : 18, vertical: 19),
+      padding: EdgeInsets.symmetric(horizontal: isWide ? 28 : 14, vertical: 16),
       decoration: BoxDecoration(
         color: (isDark ? AppColors.darkSurface : AppColors.lightSurface).withOpacity(.7),
         borderRadius: BorderRadius.circular(18),
@@ -232,13 +246,16 @@ class HeaderSection extends StatelessWidget {
       ),
       child: Wrap(
         alignment: isWide ? WrapAlignment.spaceBetween : WrapAlignment.center,
-        runSpacing: 16,
-        spacing: 28,
-        children: facts.map((fact) => Row(mainAxisSize: MainAxisSize.min, children: [
-          Text(fact.$1, style: GoogleFonts.spaceMono(color: AppColors.primary, fontSize: 11, fontWeight: FontWeight.w700)),
-          const SizedBox(width: 10),
-          Text(fact.$2, style: GoogleFonts.inter(color: muted, fontSize: 12, fontWeight: FontWeight.w700)),
-        ])).toList(),
+        runSpacing: 14,
+        spacing: isWide ? 28 : 16,
+        children: facts.map((fact) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(fact.$1, style: GoogleFonts.spaceMono(color: AppColors.primary, fontSize: 11, fontWeight: FontWeight.w700)),
+            const SizedBox(width: 8),
+            Text(fact.$2, style: GoogleFonts.inter(color: muted, fontSize: width < 380 ? 11 : 12, fontWeight: FontWeight.w700)),
+          ],
+        )).toList(),
       ),
     );
   }

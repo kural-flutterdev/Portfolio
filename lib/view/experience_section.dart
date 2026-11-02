@@ -18,14 +18,14 @@ class ExperienceSection extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: isWeb ? 100 : 25,
-        vertical: 80,
+        horizontal: isWeb ? 100 : (width < 380 ? 16 : 20),
+        vertical: isWeb ? 80 : 20,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionHeader(isDark),
-          const SizedBox(height: 50),
+          SizedBox(height: isWeb ? 50 : 16),
           _ExperienceTimeline(isDark: isDark),
         ],
       ),
@@ -115,110 +115,114 @@ class _ExperienceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final accentColor = isCurrent ? AppColors.primary : (isDark ? Colors.white24 : Colors.black26);
 
+    final isWeb = MediaQuery.of(context).size.width > 900;
     return Container(
       margin: const EdgeInsets.only(bottom: 24),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Elegant dot and connector
-          Column(
-            children: [
-              Container(
-                width: 18,
-                height: 18,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: isCurrent ? AppColors.primary : Colors.transparent,
-                  border: Border.all(
-                    color: isCurrent ? AppColors.primary : (isDark ? Colors.white30 : Colors.black26),
-                    width: 2.5,
-                  ),
-                  boxShadow: isCurrent ? [
-                    BoxShadow(
-                      color: AppColors.primary.withOpacity(0.4),
-                      blurRadius: 8,
-                      spreadRadius: 2,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Elegant dot and connector
+            Column(
+              children: [
+                Container(
+                  width: 18,
+                  height: 18,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: isCurrent ? AppColors.primary : Colors.transparent,
+                    border: Border.all(
+                      color: isCurrent ? AppColors.primary : (isDark ? Colors.white30 : Colors.black26),
+                      width: 2.5,
                     ),
-                  ] : [],
+                    boxShadow: isCurrent ? [
+                      BoxShadow(
+                        color: AppColors.primary.withOpacity(0.4),
+                        blurRadius: 8,
+                        spreadRadius: 2,
+                      ),
+                    ] : [],
+                  ),
+                  child: isCurrent 
+                      ? const Center(
+                          child: Icon(Icons.circle, size: 6, color: Colors.white),
+                        ) 
+                      : null,
                 ),
-                child: isCurrent 
-                    ? const Center(
-                        child: Icon(Icons.circle, size: 6, color: Colors.white),
-                      ) 
-                    : null,
-              ),
-              Container(
-                width: 1.5,
-                height: 160,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      accentColor,
-                      (isDark ? Colors.white10 : Colors.black12),
-                    ],
+                Expanded(
+                  child: Container(
+                    width: 1.5,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          accentColor,
+                          (isDark ? Colors.white10 : Colors.black12),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(width: 20),
+              ],
+            ),
+            const SizedBox(width: 14),
           
           // Content Card
           Expanded(
             child: CyberPanel(
               cutSize: 0,
               isGlowEnabled: isCurrent,
+              padding: EdgeInsets.all(isWeb ? 24 : 14),
               color: isCurrent ? AppColors.primary : (isDark ? Colors.white10 : Colors.black12),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Decorative left accent bar inside the card itself
                   Container(
-                    width: 4,
-                    height: 80,
+                    width: 3,
+                    height: 70,
                     decoration: BoxDecoration(
                       color: isCurrent ? AppColors.primary : Colors.grey.withOpacity(0.3),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 12),
                   
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: 10,
+                          runSpacing: 8,
                           children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    role,
-                                    style: GoogleFonts.playfairDisplay(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.bold,
-                                      color: isDark ? AppColors.darkText : AppColors.lightText,
-                                      letterSpacing: 0.2,
-                                    ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  role,
+                                  style: GoogleFonts.playfairDisplay(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.bold,
+                                    color: isDark ? AppColors.darkText : AppColors.lightText,
+                                    letterSpacing: 0.2,
                                   ),
-                                  Text(
-                                    company,
-                                    style: GoogleFonts.inter(
-                                      fontSize: 13,
-                                      color: AppColors.primary,
-                                      fontWeight: FontWeight.bold,
-                                      letterSpacing: 0.5,
-                                    ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  company,
+                                  style: GoogleFonts.inter(
+                                    fontSize: 13,
+                                    color: AppColors.primary,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 0.5,
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(width: 10),
                             CyberStatusBadge(
                               label: period,
                               color: isCurrent ? AppColors.primary : const Color(0xFF64748B),
@@ -229,7 +233,7 @@ class _ExperienceCard extends StatelessWidget {
                         Text(
                           description,
                           style: GoogleFonts.inter(
-                            fontSize: 15,
+                            fontSize: 14.5,
                             height: 1.6,
                             fontWeight: FontWeight.w500,
                             color: isDark ? AppColors.darkTextDim : AppColors.lightTextDim,
@@ -239,21 +243,25 @@ class _ExperienceCard extends StatelessWidget {
                           const SizedBox(height: 16),
                           CyberButton(
                             cutSize: 0,
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                             onPressed: () => _launchURL(certUrl),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const Icon(Icons.verified_outlined, size: 14, color: AppColors.primary),
-                                const SizedBox(width: 6),
-                                Text(
-                                  "VIEW CERTIFICATE",
-                                  style: GoogleFonts.inter(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w800,
-                                    color: isDark ? Colors.white : Colors.black87,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.verified_outlined, size: 14, color: AppColors.primary),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    "VIEW CERTIFICATE",
+                                    style: GoogleFonts.inter(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w800,
+                                      color: isDark ? Colors.white : Colors.black87,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -265,6 +273,7 @@ class _ExperienceCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

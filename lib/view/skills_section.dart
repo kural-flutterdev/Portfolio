@@ -16,14 +16,14 @@ class SkillsSection extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: isWeb ? 100 : 25,
-        vertical: 80,
+        horizontal: isWeb ? 100 : (width < 380 ? 16 : 20),
+        vertical: isWeb ? 80 : 20,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionHeader(isDark),
-          const SizedBox(height: 50),
+          SizedBox(height: isWeb ? 40 : 16),
           _buildSkillsContent(isWeb, isDark),
         ],
       ),
@@ -64,8 +64,8 @@ class SkillsSection extends StatelessWidget {
       child: Wrap(
         alignment: WrapAlignment.start,
         crossAxisAlignment: WrapCrossAlignment.start,
-        spacing: 40,
-        runSpacing: 40,
+        spacing: isWeb ? 40 : 24,
+        runSpacing: isWeb ? 40 : 24,
         children: categories
             .map((cat) => _buildSkillGroup(
                 cat["title"] as String, (cat["skills"] as List).cast<String>(), isWeb, isDark))
@@ -89,10 +89,10 @@ class SkillsSection extends StatelessWidget {
               letterSpacing: 0.5,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 14),
           Wrap(
-            spacing: 12,
-            runSpacing: 12,
+            spacing: isWeb ? 12 : 8,
+            runSpacing: isWeb ? 12 : 8,
             children: skills.map((skill) => _buildSkillChip(skill, isDark)).toList(),
           ),
         ],

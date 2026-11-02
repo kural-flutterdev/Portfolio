@@ -160,7 +160,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 100),
+                    SizedBox(
+                      height: MediaQuery.of(context).padding.top +
+                          (MediaQuery.of(context).size.width > 900 ? 100 : 76),
+                    ),
                     AnimationLimiter(
                       child: Column(
                         children: AnimationConfiguration.toStaggeredList(

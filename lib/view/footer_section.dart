@@ -15,56 +15,50 @@ class FooterSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final width = MediaQuery.of(context).size.width;
 
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 60, horizontal: 25),
-      child: Column(
-        children: [
-          Container(
-            height: 1,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  AppColors.primary.withOpacity(0.0),
-                  AppColors.primary.withOpacity(0.3),
-                  AppColors.primary.withOpacity(0.0),
-                ],
+    return SafeArea(
+      top: false,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 40, horizontal: width < 380 ? 16 : 24),
+        child: Column(
+          children: [
+            Container(
+              height: 1,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    AppColors.primary.withOpacity(0.0),
+                    AppColors.primary.withOpacity(0.3),
+                    AppColors.primary.withOpacity(0.0),
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 40),
-          
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildSocialIcon(FontAwesomeIcons.github, AppUrls.github, isDark),
-              const SizedBox(width: 24),
-              _buildSocialIcon(FontAwesomeIcons.linkedin, AppUrls.linkedIn, isDark),
-            ],
-          ),
-          const SizedBox(height: 32),
-          
-          Text(
-            "Designed & Built by Kuralarasu B",
-            style: GoogleFonts.inter(
-              color: isDark ? AppColors.darkText : AppColors.lightText,
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
+            const SizedBox(height: 32),
+            
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildSocialIcon(FontAwesomeIcons.github, AppUrls.github, isDark),
+                const SizedBox(width: 20),
+                _buildSocialIcon(FontAwesomeIcons.linkedin, AppUrls.linkedIn, isDark),
+              ],
             ),
-          ),
-          const SizedBox(height: 8),
-          
-          Text(
-            "\u00a9 2026 All Rights Reserved",
-            style: GoogleFonts.spaceMono(
-              color: isDark ? AppColors.darkTextDim : AppColors.lightTextDim,
-              fontSize: 11,
-              letterSpacing: 0.3,
+            const SizedBox(height: 28),
+            
+            Text(
+              "Designed & Built by Kuralarasu B",
+              style: GoogleFonts.inter(
+                color: isDark ? AppColors.darkText : AppColors.lightText,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.5,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

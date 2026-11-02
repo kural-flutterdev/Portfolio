@@ -15,14 +15,14 @@ class EducationSection extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: isWeb ? 100 : 25,
-        vertical: 80,
+        horizontal: isWeb ? 100 : (width < 380 ? 16 : 20),
+        vertical: isWeb ? 80 : 20,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionHeader(isDark),
-          const SizedBox(height: 50),
+          SizedBox(height: isWeb ? 50 : 16),
           _EducationTimeline(isDark: isDark),
         ],
       ),
@@ -97,88 +97,94 @@ class _EducationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final isWeb = width > 900;
     final accentColor = isHighlighted ? AppColors.primary : (isDark ? Colors.white30 : Colors.black26);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 24),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Elegant dot and connector
-          Column(
-            children: [
-              Container(
-                width: 18,
-                height: 18,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: isHighlighted ? AppColors.primary : Colors.transparent,
-                  border: Border.all(
-                    color: isHighlighted ? AppColors.primary : (isDark ? Colors.white30 : Colors.black26),
-                    width: 2.5,
-                  ),
-                  boxShadow: isHighlighted ? [
-                    BoxShadow(
-                      color: AppColors.primary.withOpacity(0.4),
-                      blurRadius: 8,
-                      spreadRadius: 2,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Elegant dot and connector
+            Column(
+              children: [
+                Container(
+                  width: 18,
+                  height: 18,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: isHighlighted ? AppColors.primary : Colors.transparent,
+                    border: Border.all(
+                      color: isHighlighted ? AppColors.primary : (isDark ? Colors.white30 : Colors.black26),
+                      width: 2.5,
                     ),
-                  ] : [],
-                ),
-                child: isHighlighted 
-                    ? const Center(
-                        child: Icon(Icons.circle, size: 6, color: Colors.white),
-                      ) 
-                    : null,
-              ),
-              Container(
-                width: 1.5,
-                height: 130,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      accentColor,
-                      (isDark ? Colors.white10 : Colors.black12),
-                    ],
+                    boxShadow: isHighlighted ? [
+                      BoxShadow(
+                        color: AppColors.primary.withOpacity(0.4),
+                        blurRadius: 8,
+                        spreadRadius: 2,
+                      ),
+                    ] : [],
                   ),
+                  child: isHighlighted 
+                      ? const Center(
+                          child: Icon(Icons.circle, size: 6, color: Colors.white),
+                        ) 
+                      : null,
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(width: 20),
-          
-          // Content Card
-          Expanded(
-            child: CyberPanel(
-              cutSize: 0,
-              isGlowEnabled: isHighlighted,
-              color: isHighlighted ? AppColors.primary : (isDark ? Colors.white10 : Colors.black12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Accent bar block
-                  Container(
-                    width: 4,
-                    height: 80,
+                Expanded(
+                  child: Container(
+                    width: 1.5,
                     decoration: BoxDecoration(
-                      color: isHighlighted ? AppColors.primary : Colors.grey.withOpacity(0.3),
-                      borderRadius: BorderRadius.circular(2),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          accentColor,
+                          (isDark ? Colors.white10 : Colors.black12),
+                        ],
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 16),
-                  
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Column(
+                ),
+              ],
+            ),
+            const SizedBox(width: 14),
+            
+            // Content Card
+            Expanded(
+              child: CyberPanel(
+                cutSize: 0,
+                isGlowEnabled: isHighlighted,
+                padding: EdgeInsets.all(isWeb ? 24 : 14),
+                color: isHighlighted ? AppColors.primary : (isDark ? Colors.white10 : Colors.black12),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Accent bar block
+                    Container(
+                      width: 3,
+                      height: 70,
+                      decoration: BoxDecoration(
+                        color: isHighlighted ? AppColors.primary : Colors.grey.withOpacity(0.3),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 10,
+                            runSpacing: 8,
+                            children: [
+                              Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
@@ -190,6 +196,7 @@ class _EducationCard extends StatelessWidget {
                                       letterSpacing: 0.2,
                                     ),
                                   ),
+                                  const SizedBox(height: 2),
                                   Text(
                                     institution,
                                     style: GoogleFonts.inter(
@@ -201,49 +208,52 @@ class _EducationCard extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                            ),
-                            const SizedBox(width: 10),
-                            CyberStatusBadge(
-                              label: period,
-                              color: isHighlighted ? AppColors.primary : const Color(0xFF64748B),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-                        
-                        // Score Panel
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                          decoration: BoxDecoration(
-                            color: AppColors.primary.withOpacity(0.06),
-                            border: Border.all(color: AppColors.primary.withOpacity(0.2)),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(Icons.grade_rounded, size: 14, color: AppColors.primary),
-                              const SizedBox(width: 6),
-                              Text(
-                                result,
-                                style: GoogleFonts.spaceMono(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.primary,
-                                  letterSpacing: 0.2,
-                                ),
+                              CyberStatusBadge(
+                                label: period,
+                                color: isHighlighted ? AppColors.primary : const Color(0xFF64748B),
                               ),
                             ],
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 16),
+                          
+                          // Score Panel
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary.withOpacity(0.06),
+                              border: Border.all(color: AppColors.primary.withOpacity(0.2)),
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.grade_rounded, size: 14, color: AppColors.primary),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    result,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: GoogleFonts.spaceMono(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.primary,
+                                      letterSpacing: 0.2,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

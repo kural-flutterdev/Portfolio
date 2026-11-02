@@ -80,64 +80,83 @@ class ProjectsSection extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: isWeb ? 100 : (isTablet ? 40 : 20),
-        vertical: 80,
+        horizontal: isWeb ? 100 : (isTablet ? 40 : (width < 380 ? 16 : 20)),
+        vertical: isWeb ? 80 : 20,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionHeader(isDark),
-          const SizedBox(height: 40),
+          _buildSectionHeader(context, isDark, isWeb),
+          SizedBox(height: isWeb ? 40 : 16),
           _buildBentoGrid(context, projects, isWeb, isTablet, isDark),
         ],
       ),
     );
   }
 
-  Widget _buildSectionHeader(bool isDark) {
+  Widget _buildSectionHeader(BuildContext context, bool isDark, bool isWeb) {
+    final width = MediaQuery.of(context).size.width;
+    final isCompact = width < 380;
+    final badge = Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: isWeb ? 14 : (isCompact ? 8 : 10),
+        vertical: isWeb ? 6 : 4,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withOpacity(0.08),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: AppColors.primary.withOpacity(0.2),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: isCompact ? 5 : 6,
+            height: isCompact ? 5 : 6,
+            decoration: const BoxDecoration(
+              color: Color(0xFF10B981),
+              shape: BoxShape.circle,
+            ),
+          ),
+          SizedBox(width: isCompact ? 6 : 8),
+          Text(
+            isCompact ? "5 BUILDS" : "5 PRODUCTION BUILDS",
+            style: GoogleFonts.spaceMono(
+              fontSize: isWeb ? 10 : (isCompact ? 8.5 : 9.5),
+              fontWeight: FontWeight.bold,
+              color: AppColors.primary,
+              letterSpacing: isCompact ? 0.6 : 1.0,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (!isWeb) {
+      return CreativeSectionHeader(
+        number: "03",
+        category: "Portfolio",
+        title: "Featured Projects",
+        isDark: isDark,
+        trailing: badge,
+      );
+    }
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        CreativeSectionHeader(
-          number: "03",
-          category: "Portfolio",
-          title: "Featured Projects",
-          isDark: isDark,
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-          decoration: BoxDecoration(
-            color: AppColors.primary.withOpacity(0.08),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: AppColors.primary.withOpacity(0.2),
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 6,
-                height: 6,
-                decoration: const BoxDecoration(
-                  color: Color(0xFF10B981),
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                "5 PRODUCTION BUILDS",
-                style: GoogleFonts.spaceMono(
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
-                  letterSpacing: 1.0,
-                ),
-              ),
-            ],
+        Expanded(
+          child: CreativeSectionHeader(
+            number: "03",
+            category: "Portfolio",
+            title: "Featured Projects",
+            isDark: isDark,
           ),
         ),
+        badge,
       ],
     );
   }
@@ -359,7 +378,11 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
                   ),
                 ],
               ),
-              padding: EdgeInsets.all(isHero ? 28.0 : 22.0),
+              padding: EdgeInsets.all(
+                MediaQuery.of(context).size.width > 600
+                    ? (isHero ? 28.0 : 22.0)
+                    : (isHero ? 18.0 : 16.0),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -478,8 +501,8 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
                   // Visualizer Sandbox Box
                   Container(
                     width: double.infinity,
-                    height: isHero ? 155 : 100,
-                    padding: const EdgeInsets.all(14),
+                    height: isHero ? (MediaQuery.of(context).size.width > 600 ? 155.0 : 165.0) : 105.0,
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: isDark
                           ? Colors.black.withOpacity(0.25)
@@ -606,30 +629,40 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "TOTAL BALANCE",
-                  style: GoogleFonts.spaceMono(
-                    fontSize: 8.5,
-                    color: isDark ? Colors.white54 : Colors.black54,
-                    letterSpacing: 1.0,
-                    fontWeight: FontWeight.bold,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "TOTAL BALANCE",
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.spaceMono(
+                      fontSize: 8.5,
+                      color: isDark ? Colors.white54 : Colors.black54,
+                      letterSpacing: 1.0,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  "\$12,845.50",
-                  style: GoogleFonts.inter(
-                    fontSize: isHero ? 20 : 16,
-                    fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.white : Colors.black87,
+                  const SizedBox(height: 2),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      "\$12,845.50",
+                      style: GoogleFonts.inter(
+                        fontSize: isHero ? 19 : 15,
+                        fontWeight: FontWeight.w900,
+                        color: isDark ? Colors.white : Colors.black87,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
+            const SizedBox(width: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
@@ -641,6 +674,7 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
                 ),
               ),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   const Icon(
                     Icons.trending_up_rounded,
@@ -662,18 +696,18 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
           ],
         ),
         if (isHero) ...[
-          const SizedBox(height: 8),
-          Row(
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 4,
             children: [
               _buildMiniStatBadge("INCOME", "\$8,420", const Color(0xFF10B981), isDark),
-              const SizedBox(width: 12),
               _buildMiniStatBadge("SPENT", "\$3,210", const Color(0xFFF43F5E), isDark),
-              const SizedBox(width: 12),
               _buildMiniStatBadge("SAVINGS", "62%", AppColors.primary, isDark),
             ],
           ),
         ],
-        SizedBox(height: isHero ? 8 : 6),
+        SizedBox(height: isHero ? 6 : 4),
         Expanded(
           child: SizedBox(
             width: double.infinity,
@@ -692,7 +726,7 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
 
   Widget _buildMiniStatBadge(String label, String value, Color color, bool isDark) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: BoxDecoration(
         color: color.withOpacity(0.08),
         borderRadius: BorderRadius.circular(8),
@@ -703,7 +737,7 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
           Text(
             label,
             style: GoogleFonts.spaceMono(
-              fontSize: 7.5,
+              fontSize: 7.0,
               color: isDark ? Colors.white54 : Colors.black54,
               fontWeight: FontWeight.bold,
             ),
@@ -711,7 +745,7 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
           Text(
             value,
             style: GoogleFonts.inter(
-              fontSize: 10.5,
+              fontSize: 9.5,
               fontWeight: FontWeight.bold,
               color: color,
             ),
@@ -821,9 +855,13 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
                   children: [
                     Icon(Icons.lock_rounded, size: 7, color: isDark ? Colors.white54 : Colors.black45),
                     const SizedBox(width: 4),
-                    Text(
-                      "portfolio.dev",
-                      style: GoogleFonts.spaceMono(fontSize: 6.5, color: isDark ? Colors.white60 : Colors.black54),
+                    Flexible(
+                      child: Text(
+                        "portfolio.dev",
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.spaceMono(fontSize: 6.5, color: isDark ? Colors.white60 : Colors.black54),
+                      ),
                     ),
                   ],
                 ),
@@ -878,52 +916,65 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
   }
 
   Widget _buildWeatherVisualizer(bool isDark) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF59E0B).withOpacity(0.12),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.wb_sunny_rounded,
-                color: Color(0xFFF59E0B),
-                size: 24,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 160),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  "24°C",
-                  style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w900),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(7),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF59E0B).withOpacity(0.12),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.wb_sunny_rounded,
+                        color: Color(0xFFF59E0B),
+                        size: 20,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "24°C",
+                          style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w900),
+                        ),
+                        Text(
+                          "Sunny • SF",
+                          style: GoogleFonts.spaceMono(fontSize: 7.5, color: isDark ? Colors.white60 : Colors.black54),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-                Text(
-                  "Sunny • SF",
-                  style: GoogleFonts.spaceMono(fontSize: 8, color: isDark ? Colors.white60 : Colors.black54),
+                const SizedBox(width: 8),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    _buildWeatherForecastPill("MON", "☀️ 26°", const Color(0xFFF59E0B)),
+                    const SizedBox(height: 2),
+                    _buildWeatherForecastPill("TUE", "🌦️ 22°", const Color(0xFF3B82F6)),
+                    const SizedBox(height: 2),
+                    _buildWeatherForecastPill("WED", "🌧️ 18°", const Color(0xFF6366F1)),
+                  ],
                 ),
               ],
             ),
-          ],
-        ),
-        Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            _buildWeatherForecastPill("MON", "☀️ 26°", const Color(0xFFF59E0B)),
-            const SizedBox(height: 3),
-            _buildWeatherForecastPill("TUE", "🌦️ 22°", const Color(0xFF3B82F6)),
-            const SizedBox(height: 3),
-            _buildWeatherForecastPill("WED", "🌧️ 18°", const Color(0xFF6366F1)),
-          ],
-        ),
-      ],
+          ),
+        );
+      },
     );
   }
 
@@ -954,54 +1005,61 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
   Widget _buildMuscleMetricVisualizer(bool isDark) {
     const accentColor = Color(0xFFF43F5E);
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         SizedBox(
-          width: 42,
-          height: 42,
+          width: 38,
+          height: 38,
           child: Stack(
             alignment: Alignment.center,
             children: [
               CircularProgressIndicator(
                 value: 0.82,
-                strokeWidth: 3.5,
+                strokeWidth: 3.0,
                 backgroundColor: accentColor.withOpacity(0.15),
                 valueColor: const AlwaysStoppedAnimation<Color>(accentColor),
               ),
               FaIcon(
                 FontAwesomeIcons.dumbbell,
-                size: 14,
+                size: 13,
                 color: accentColor,
               ),
             ],
           ),
         ),
-        const SizedBox(width: 10),
-        Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "BENCH PRESS PR",
-              style: GoogleFonts.spaceMono(
-                fontSize: 8,
-                color: isDark ? Colors.white60 : Colors.black54,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 0.5,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              "105 KG • +12.5%",
-              style: GoogleFonts.inter(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(width: 10),
+        const SizedBox(width: 8),
         Expanded(
+          flex: 5,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "BENCH PRESS PR",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.spaceMono(
+                  fontSize: 8,
+                  color: isDark ? Colors.white60 : Colors.black54,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 0.5,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                "105 KG • +12.5%",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.inter(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          flex: 4,
           child: SizedBox(
             height: 30,
             child: CustomPaint(
