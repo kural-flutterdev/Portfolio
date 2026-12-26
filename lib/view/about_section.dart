@@ -94,12 +94,12 @@ class AboutSection extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            "I am a focused Flutter Developer with a strong foundation in building cross-platform applications during my internships at various startups. I specialize in transforming product requirements into fluid, high-performance mobile experiences.",
+            "I am a focused Flutter Developer with 1 year of internship experience building cross-platform applications across startups, including shipping production apps to the Google Play Store. I specialize in transforming product requirements into fluid, high-performance mobile experiences.",
             style: style,
           ),
           const SizedBox(height: 16),
           Text(
-            "With practical experience in startup environments, I have mastered state management (Provider), Firebase integration, and modern UI/UX principles, ensuring every application I build is scalable and user-centric.",
+            "With practical experience in startup environments and Play Store app deployments, I have mastered state management (Provider), Firebase integration, and modern UI/UX principles, ensuring every application I build is scalable and user-centric.",
             style: style,
           ),
         ],
@@ -114,8 +114,8 @@ class AboutSection extends StatelessWidget {
         Row(
           children: [
             Expanded(child: _buildBentoCard(
-              "9", 
-              "Months Exp", 
+              "1+", 
+              "Year Exp", 
               Icons.timeline_rounded, 
               isDark,
               isWeb: isWeb,

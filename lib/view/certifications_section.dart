@@ -17,11 +17,6 @@ class CertificationsSection extends StatelessWidget {
 
     final certs = [
       {
-        "title": "Flutter Developer Role Selection",
-        "provider": "Internshala",
-        "url": AppUrls.internshala,
-      },
-      {
         "title": "Flutter & Dart Bootcamp",
         "provider": "Udemy",
         "url": AppUrls.udemy,

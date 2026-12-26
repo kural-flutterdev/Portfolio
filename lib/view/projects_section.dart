@@ -33,6 +33,17 @@ class ProjectsSection extends StatelessWidget {
         "isHero": true,
       },
       {
+        "id": "antigravity_remote",
+        "title": "Antigravity Remote",
+        "desc": "Remote mobile cockpit for Antigravity AI coding sessions over Wi-Fi LAN & USB ADB.",
+        "icon": Icons.phonelink_rounded,
+        "url": AppUrls.antigravityRemote,
+        "tech": ["Flutter", "Node.js", "WebSocket", "Python"],
+        "status": "Active",
+        "statusColor": const Color(0xFF38BDF8),
+        "isHero": true,
+      },
+      {
         "id": "muscle_metric",
         "title": "MuscleMetric",
         "desc": "Gym workout & fitness progress tracker with PR analytics, exercise logging, and metric tracking.",
@@ -41,17 +52,6 @@ class ProjectsSection extends StatelessWidget {
         "tech": ["Flutter", "Hive DB", "Analytics"],
         "status": "Active",
         "statusColor": const Color(0xFFF43F5E),
-        "isHero": false,
-      },
-      {
-        "id": "pokedex",
-        "title": "Pokedex",
-        "desc": "High-performance Pokemon API encyclopedia with animated stats & caching.",
-        "icon": Icons.catching_pokemon,
-        "url": AppUrls.pokedex,
-        "tech": ["Flutter", "REST API", "Animations"],
-        "status": "Active",
-        "statusColor": const Color(0xFF38BDF8),
         "isHero": false,
       },
       {
@@ -172,13 +172,12 @@ class ProjectsSection extends StatelessWidget {
       // Desktop Bento Grid Layout
       return Column(
         children: [
-          // Row 1: Hero Card (2 cols) + Card 2 (1 col)
+          // Row 1: Two Featured Cards sharing equal space (50% / 50%)
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
-                  flex: 2,
                   child: _BentoProjectCard(
                     project: projects[0],
                     isDark: isDark,
@@ -187,11 +186,10 @@ class ProjectsSection extends StatelessWidget {
                 ),
                 const SizedBox(width: 24),
                 Expanded(
-                  flex: 1,
                   child: _BentoProjectCard(
                     project: projects[1],
                     isDark: isDark,
-                    isHero: false,
+                    isHero: true,
                   ),
                 ),
               ],
@@ -609,8 +607,12 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
     switch (id) {
       case "expense":
         return _buildExpenseVisualizer(isDark, isHero);
-      case "pokedex":
-        return _buildPokedexVisualizer(isDark);
+      case "antigravity_remote":
+        return _AntigravityBridgeVisualizer(
+          isDark: isDark,
+          isHero: isHero,
+          isHovered: isHovered,
+        );
       case "portfolio":
         return _buildPortfolioVisualizer(isDark);
       case "weather":
@@ -752,81 +754,6 @@ class _BentoProjectCardState extends State<_BentoProjectCard> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildPokedexVisualizer(bool isDark) {
-    return Row(
-      children: [
-        Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.primary.withOpacity(0.1),
-            border: Border.all(
-              color: AppColors.primary.withOpacity(0.25),
-            ),
-          ),
-          child: Center(
-            child: Icon(
-              Icons.catching_pokemon_rounded,
-              size: 26,
-              color: AppColors.primary,
-            ),
-          ),
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildStatBar("HP", 0.78, const Color(0xFFEF4444), "120/150"),
-              const SizedBox(height: 5),
-              _buildStatBar("ATK", 0.88, const Color(0xFFF97316), "145/160"),
-              const SizedBox(height: 5),
-              _buildStatBar("DEF", 0.65, const Color(0xFF3B82F6), "98/150"),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildStatBar(String label, double value, Color color, String valText) {
-    return Row(
-      children: [
-        SizedBox(
-          width: 28,
-          child: Text(
-            label,
-            style: GoogleFonts.spaceMono(
-              fontSize: 8.5,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: value,
-              backgroundColor: widget.isDark ? Colors.white10 : Colors.black12,
-              valueColor: AlwaysStoppedAnimation<Color>(color),
-              minHeight: 4.0,
-            ),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Text(
-          valText,
-          style: GoogleFonts.spaceMono(
-            fontSize: 7.5,
-            color: widget.isDark ? Colors.white54 : Colors.black54,
-          ),
-        ),
-      ],
     );
   }
 
@@ -1132,4 +1059,797 @@ class _SparklineAreaPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _AntigravityBridgeVisualizer extends StatefulWidget {
+  final bool isDark;
+  final bool isHero;
+  final bool isHovered;
+
+  const _AntigravityBridgeVisualizer({
+    required this.isDark,
+    required this.isHero,
+    required this.isHovered,
+  });
+
+  @override
+  State<_AntigravityBridgeVisualizer> createState() =>
+      _AntigravityBridgeVisualizerState();
+}
+
+class _AntigravityBridgeVisualizerState
+    extends State<_AntigravityBridgeVisualizer>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2400),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const accentColor = Color(0xFF38BDF8);
+    const emeraldColor = Color(0xFF10B981);
+    final isDark = widget.isDark;
+
+    if (!widget.isHero) {
+      return _buildCompactBridge(isDark, accentColor, emeraldColor);
+    }
+
+    final panelFill = isDark
+        ? const Color(0xFF0B1221).withOpacity(0.92)
+        : Colors.white.withOpacity(0.9);
+    final panelBorder = isDark
+        ? accentColor.withOpacity(widget.isHovered ? 0.42 : 0.22)
+        : AppColors.primary.withOpacity(widget.isHovered ? 0.38 : 0.2);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Top Telemetry Bar
+        Row(
+          children: [
+            Expanded(
+              child: Row(
+                children: [
+                  AnimatedBuilder(
+                    animation: _controller,
+                    builder: (context, _) {
+                      final pulse =
+                          0.55 + 0.45 * ((_controller.value * 2 - 1).abs());
+                      return Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: emeraldColor,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: emeraldColor.withOpacity(0.65 * pulse),
+                              blurRadius: 6,
+                              spreadRadius: 1,
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    "BRIDGE :8787",
+                    style: GoogleFonts.spaceMono(
+                      fontSize: 8.5,
+                      fontWeight: FontWeight.bold,
+                      color: isDark ? accentColor : AppColors.primary,
+                      letterSpacing: 0.7,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      "• Wi-Fi LAN • USB ADB",
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.inter(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        color: isDark ? Colors.white : AppColors.lightText,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+              decoration: BoxDecoration(
+                color: emeraldColor.withOpacity(0.14),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: emeraldColor.withOpacity(0.32),
+                  width: 0.8,
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.wifi_tethering_rounded,
+                    size: 11,
+                    color: emeraldColor,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    "WS LIVE",
+                    style: GoogleFonts.spaceMono(
+                      fontSize: 8.5,
+                      fontWeight: FontWeight.bold,
+                      color: emeraldColor,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+
+        // Dual-Stack Cockpit <-> Workstation Stage
+        Expanded(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Left Node: Mobile Cockpit
+              Expanded(
+                flex: 4,
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: panelFill,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: panelBorder, width: 0.9),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      // Mini phone header
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.smartphone_rounded,
+                            size: 10,
+                            color: isDark ? accentColor : AppColors.primary,
+                          ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              "COCKPIT",
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.spaceMono(
+                                fontSize: 7.0,
+                                fontWeight: FontWeight.bold,
+                                color:
+                                    isDark ? accentColor : AppColors.primary,
+                                letterSpacing: 0.6,
+                              ),
+                            ),
+                          ),
+                          Container(
+                            width: 10,
+                            height: 3,
+                            decoration: BoxDecoration(
+                              color: isDark ? Colors.white24 : Colors.black12,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      // Mini live agent timeline rows
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _buildTimelineMiniRow(
+                            dotColor: emeraldColor,
+                            label: "transcript.jsonl",
+                            barFraction: 0.85,
+                            isDark: isDark,
+                          ),
+                          const SizedBox(height: 4),
+                          _buildTimelineMiniRow(
+                            dotColor: accentColor,
+                            label: "Prompt queued",
+                            barFraction: 0.62,
+                            isDark: isDark,
+                          ),
+                        ],
+                      ),
+
+                      // Mini prompt dispatch bar
+                      Container(
+                        height: 17,
+                        padding: const EdgeInsets.only(left: 6, right: 3),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? Colors.white.withOpacity(0.05)
+                              : AppColors.primary.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: isDark
+                                ? Colors.white.withOpacity(0.08)
+                                : AppColors.primary.withOpacity(0.14),
+                            width: 0.7,
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Text(
+                              ">_",
+                              style: GoogleFonts.spaceMono(
+                                fontSize: 7.0,
+                                fontWeight: FontWeight.bold,
+                                color:
+                                    isDark ? accentColor : AppColors.primary,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Expanded(
+                              child: Text(
+                                "Dispatch...",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.inter(
+                                  fontSize: 7.0,
+                                  color:
+                                      isDark ? Colors.white54 : Colors.black45,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              width: 11,
+                              height: 11,
+                              decoration: const BoxDecoration(
+                                color: AppColors.primary,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.arrow_upward_rounded,
+                                size: 7.5,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              // Center Node: Animated Bi-Directional Bridge
+              SizedBox(
+                width: 56,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Positioned.fill(
+                      child: AnimatedBuilder(
+                        animation: _controller,
+                        builder: (context, _) {
+                          return CustomPaint(
+                            painter: _BridgeLinkPainter(
+                              progress: _controller.value,
+                              cyanColor: accentColor,
+                              blueColor: AppColors.primary,
+                              emeraldColor: emeraldColor,
+                              isDark: isDark,
+                              isHovered: widget.isHovered,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: 2.5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? const Color(0xFF0A101E)
+                            : const Color(0xFFF1F6FD),
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color: accentColor.withOpacity(0.35),
+                          width: 0.7,
+                        ),
+                      ),
+                      child: Text(
+                        "UDP :8788",
+                        style: GoogleFonts.spaceMono(
+                          fontSize: 6.5,
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? accentColor : AppColors.primary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Right Node: Host Workstation & Screen Stream
+              Expanded(
+                flex: 5,
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: panelFill,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: panelBorder, width: 0.9),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Mini host titlebar
+                      Row(
+                        children: [
+                          Container(
+                            width: 4.5,
+                            height: 4.5,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Color(0xFFEF4444),
+                            ),
+                          ),
+                          const SizedBox(width: 3),
+                          Container(
+                            width: 4.5,
+                            height: 4.5,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Color(0xFFF59E0B),
+                            ),
+                          ),
+                          const SizedBox(width: 3),
+                          Container(
+                            width: 4.5,
+                            height: 4.5,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: emeraldColor,
+                            ),
+                          ),
+                          const SizedBox(width: 5),
+                          Expanded(
+                            child: Text(
+                              "HOST",
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.spaceMono(
+                                fontSize: 6.8,
+                                fontWeight: FontWeight.bold,
+                                color:
+                                    isDark ? Colors.white54 : Colors.black54,
+                              ),
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4.5,
+                              vertical: 1.5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary.withOpacity(0.16),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Text(
+                              "HD 8 FPS",
+                              style: GoogleFonts.spaceMono(
+                                fontSize: 6.5,
+                                fontWeight: FontWeight.bold,
+                                color: isDark
+                                    ? const Color(0xFF60A5FA)
+                                    : AppColors.primary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 5),
+
+                      // Mini live screen capture frame
+                      Expanded(
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? Colors.black.withOpacity(0.45)
+                                : AppColors.primary.withOpacity(0.05),
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: accentColor.withOpacity(0.18),
+                              width: 0.6,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              // Mini IDE sidebar column
+                              Container(
+                                width: 10,
+                                decoration: BoxDecoration(
+                                  color: isDark
+                                      ? Colors.white.withOpacity(0.05)
+                                      : AppColors.primary.withOpacity(0.08),
+                                  borderRadius: BorderRadius.circular(2.5),
+                                ),
+                                padding: const EdgeInsets.all(2),
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Container(
+                                      height: 2,
+                                      color: accentColor.withOpacity(0.7),
+                                    ),
+                                    Container(
+                                      height: 2,
+                                      color: isDark
+                                          ? Colors.white24
+                                          : Colors.black26,
+                                    ),
+                                    Container(
+                                      height: 2,
+                                      color: isDark
+                                          ? Colors.white24
+                                          : Colors.black26,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              // Mini streamed code / terminal preview
+                              Expanded(
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    _buildCodeLine(0.78, accentColor, isDark),
+                                    _buildCodeLine(0.55, emeraldColor, isDark),
+                                    _buildCodeLine(
+                                        0.9, AppColors.primary, isDark),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+
+                      // Bottom security & RPC strip
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Flexible(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.lock_outline_rounded,
+                                  size: 8.5,
+                                  color: emeraldColor,
+                                ),
+                                const SizedBox(width: 3),
+                                Flexible(
+                                  child: Text(
+                                    "PIN + SHA256",
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: GoogleFonts.spaceMono(
+                                      fontSize: 6.8,
+                                      fontWeight: FontWeight.bold,
+                                      color: emeraldColor,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            "RPC",
+                            style: GoogleFonts.spaceMono(
+                              fontSize: 6.8,
+                              fontWeight: FontWeight.bold,
+                              color: isDark
+                                  ? accentColor.withOpacity(0.85)
+                                  : AppColors.primary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTimelineMiniRow({
+    required Color dotColor,
+    required String label,
+    required double barFraction,
+    required bool isDark,
+  }) {
+    return Row(
+      children: [
+        Container(
+          width: 4.5,
+          height: 4.5,
+          decoration: BoxDecoration(
+            color: dotColor,
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 4),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.spaceMono(
+                  fontSize: 6.3,
+                  fontWeight: FontWeight.w600,
+                  color: isDark ? Colors.white70 : AppColors.lightTextDim,
+                ),
+              ),
+              const SizedBox(height: 1.5),
+              FractionallySizedBox(
+                widthFactor: barFraction,
+                child: Container(
+                  height: 2,
+                  decoration: BoxDecoration(
+                    color: dotColor.withOpacity(0.45),
+                    borderRadius: BorderRadius.circular(1),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCodeLine(double widthFactor, Color color, bool isDark) {
+    return FractionallySizedBox(
+      widthFactor: widthFactor,
+      child: Container(
+        height: 3,
+        decoration: BoxDecoration(
+          color: color.withOpacity(isDark ? 0.55 : 0.65),
+          borderRadius: BorderRadius.circular(1.5),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCompactBridge(
+      bool isDark, Color accentColor, Color emeraldColor) {
+    return Row(
+      children: [
+        Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: accentColor.withOpacity(0.1),
+            border: Border.all(
+              color: accentColor.withOpacity(0.28),
+            ),
+          ),
+          child: const Center(
+            child: Icon(
+              Icons.phonelink_rounded,
+              size: 21,
+              color: Color(0xFF38BDF8),
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      "BRIDGE :8787",
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.spaceMono(
+                        fontSize: 8.5,
+                        fontWeight: FontWeight.bold,
+                        color: isDark ? accentColor : AppColors.primary,
+                        letterSpacing: 0.6,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: emeraldColor.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      "WS LIVE",
+                      style: GoogleFonts.spaceMono(
+                        fontSize: 7.0,
+                        fontWeight: FontWeight.bold,
+                        color: emeraldColor,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                "Wi-Fi LAN • USB ADB",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.inter(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? Colors.white : Colors.black87,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  _buildChip("UDP :8788", accentColor),
+                  const SizedBox(width: 5),
+                  _buildChip("HD 8 FPS", AppColors.primary),
+                  const SizedBox(width: 5),
+                  _buildChip("SHA256", emeraldColor),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildChip(String label, Color color) {
+    return Flexible(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 5.5, vertical: 2),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(
+            color: color.withOpacity(0.22),
+            width: 0.6,
+          ),
+        ),
+        child: Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: GoogleFonts.spaceMono(
+            fontSize: 6.8,
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BridgeLinkPainter extends CustomPainter {
+  final double progress;
+  final Color cyanColor;
+  final Color blueColor;
+  final Color emeraldColor;
+  final bool isDark;
+  final bool isHovered;
+
+  _BridgeLinkPainter({
+    required this.progress,
+    required this.cyanColor,
+    required this.blueColor,
+    required this.emeraldColor,
+    required this.isDark,
+    required this.isHovered,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final topY = size.height * 0.28;
+    final bottomY = size.height * 0.72;
+
+    final trackPaintTop = Paint()
+      ..color = blueColor.withOpacity(isDark ? 0.28 : 0.24)
+      ..strokeWidth = 1.2
+      ..style = PaintingStyle.stroke;
+
+    final trackPaintBottom = Paint()
+      ..color = cyanColor.withOpacity(isDark ? 0.3 : 0.26)
+      ..strokeWidth = 1.2
+      ..style = PaintingStyle.stroke;
+
+    _drawDashedLine(canvas, Offset(2, topY), Offset(size.width - 2, topY),
+        trackPaintTop);
+    _drawDashedLine(canvas, Offset(2, bottomY),
+        Offset(size.width - 2, bottomY), trackPaintBottom);
+
+    // Packet moving left -> right (Phone prompt -> Host)
+    final tx = 4 + (size.width - 8) * progress;
+    _drawPacket(canvas, Offset(tx, topY), cyanColor);
+
+    // Packet moving right -> left (Host frame/timeline -> Phone)
+    final rx = (size.width - 4) - (size.width - 8) * ((progress + 0.5) % 1.0);
+    _drawPacket(canvas, Offset(rx, bottomY), emeraldColor);
+  }
+
+  void _drawDashedLine(Canvas canvas, Offset start, Offset end, Paint paint) {
+    const dashWidth = 3.5;
+    const dashSpace = 3.0;
+    double x = start.dx;
+    while (x < end.dx) {
+      final nextX = (x + dashWidth).clamp(start.dx, end.dx);
+      canvas.drawLine(Offset(x, start.dy), Offset(nextX, start.dy), paint);
+      x += dashWidth + dashSpace;
+    }
+  }
+
+  void _drawPacket(Canvas canvas, Offset center, Color color) {
+    final glowPaint = Paint()
+      ..color = color.withOpacity(isHovered ? 0.55 : 0.35)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
+    final corePaint = Paint()..color = color;
+
+    canvas.drawCircle(center, isHovered ? 4.5 : 3.8, glowPaint);
+    canvas.drawCircle(center, 2.2, corePaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _BridgeLinkPainter oldDelegate) {
+    return oldDelegate.progress != progress ||
+        oldDelegate.isHovered != isHovered ||
+        oldDelegate.isDark != isDark;
+  }
 }

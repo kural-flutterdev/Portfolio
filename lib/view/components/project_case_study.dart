@@ -52,16 +52,16 @@ class ProjectCaseStudy extends StatelessWidget {
         "Implemented real-time CSV/PDF expense report exporter modules.",
         "Reduced Firestore database reads by 60% via client-side transaction caching algorithms."
       ];
-    } else if (title.contains("Pokedex")) {
-      category = "API & DATA VISUALIZATION APP";
-      tech = ["Flutter", "REST API", "Animations", "Hive"];
-      architecture = "Leverages high-speed paginated query systems to load hundreds of detailed data entities without UI stuttering. Incorporates a layered repository pattern that coordinates HTTP fetching, raw JSON parsing threads, and quick-access local Hive cache lookups.";
-      designChoices = "Employs an interactive physical console layout with fluid retro game-inspired transitions. The background dynamic accent color swaps seamlessly to match the elemental type (e.g. fire red, grass green, water blue) of the highlighted entity.";
+    } else if (title.contains("Antigravity")) {
+      category = "REMOTE AI COCKPIT & BRIDGE";
+      tech = ["Flutter", "Node.js 22+", "WebSocket", "Python", "ADB"];
+      architecture = "Built as a dual-stack system pairing a Flutter client (Android, Windows, Web) with a zero-dependency Node.js host bridge and Antigravity Desktop Sidecar. Streams live transcript.jsonl agent steps over a custom RFC-6455 WebSocket server, dispatches prompts via Language Server RPC, and pipes binary JPEG screen frames from a Python Pillow/pywin32 grabber.";
+      designChoices = "Follows a Material 3 light/dark mobile cockpit layout with a slide-out Projects & Chats drawer, collapsible thinking/tool-call timeline cards, pinch-to-zoom live PC screen viewer, and a localhost loopback Admin QR/PIN dashboard.";
       achievements = [
-        "Constructed fluid 60FPS list transitions utilizing custom Hero widget interpolations.",
-        "Designed local search engines with fuzzy-matching text queries and instant filtering capabilities.",
-        "Engineered background multi-threaded compute isolates for high-speed JSON parsing.",
-        "Optimized image rendering using cached network images with custom memory eviction limits."
+        "Engineered a zero-dependency Node.js bridge with UDP :8788 LAN discovery, pure-JS ISO/IEC 18004 QR generation, and 1-click USB ADB reverse tunneling.",
+        "Built real-time agent timeline streaming, phone camera/file uploads up to 25 MB, and automatic prompt queuing during active turns.",
+        "Implemented binary WebSocket screen streaming with frame-diff deduplication and Eco/Balanced/HD presets (2–8 FPS).",
+        "Secured pairing with ephemeral 6-digit rotating PINs, SHA-256 hashed 256-bit Bearer tokens, and loopback-only admin endpoints."
       ];
     } else if (title.contains("Portfolio")) {
       category = "WEB APPLICATION PORTFOLIO";

@@ -3,7 +3,8 @@ class AppUrls {
   static const String github = 'https://github.com/Kural002';
   static const String expenseTracker =
       'https://github.com/Kural002/Expense-tracker';
-  static const String pokedex = 'https://github.com/Kural002/Pokedex';
+  static const String antigravityRemote =
+      'https://github.com/kural-flutterdev/AntigravityRemote-.git';
   static const String weatherApp =
       'https://github.com/Kural002/weather_application';
   static const String portfolio = 'https://github.com/Kural002/Portfolio';
@@ -24,7 +25,5 @@ class AppUrls {
   static const String muscleMetric =
       "https://github.com/Kural002/muscle_metric.git";
   static const String missionInvictus =
-      'https://drive.google.com/file/d/1kanlD3m7Dzr40YZtikHXb7RH8KQsSTa_/view?usp=sharing';
-  static const String internshala =
-      'https://drive.google.com/file/d/1xuWXg2nusD1wJBhIw-H_k9PdEGbCr0iE/view?usp=sharing';
+      'https://drive.google.com/file/d/1XBZxbwsdBogd5GlMU9TQGUpftcnYMN-o/view?usp=sharing';
 }

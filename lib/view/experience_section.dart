@@ -53,10 +53,10 @@ class _ExperienceTimeline extends StatelessWidget {
       {
         "company": "Mission Invictus",
         "role": "Flutter Developer Intern",
-        "period": "Mar 2026 - Present",
+        "period": "Dec 2025 - Dec 2026",
         "desc": "Collaborating to build and enhance production Flutter mobile applications, implementing scalable UI architectures and state management.",
         "cert": AppUrls.missionInvictus,
-        "isCurrent": true,
+        "isCurrent": false,
       },
       {
         "company": "Yellowboard Private Limited",
