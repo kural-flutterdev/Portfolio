@@ -1,6 +1,6 @@
 class AppUrls {
   static const String linkedIn = 'https://www.linkedin.com/in/kural02/';
-  static const String github = 'https://github.com/Kural002';
+  static const String github = 'https://github.com/kural-flutterdev';
   static const String expenseTracker =
       'https://github.com/Kural002/Expense-tracker';
   static const String antigravityRemote =
@@ -9,7 +9,7 @@ class AppUrls {
       'https://github.com/Kural002/weather_application';
   static const String portfolio = 'https://github.com/Kural002/Portfolio';
   static const String resume =
-      'https://drive.google.com/file/d/1-BO_CwP2s_rgg7eyiMgWRVrvKTBO_QhQ/view?usp=sharing';
+      'https://drive.google.com/file/d/1wmejUApcyiergg1qR0SBsI2YTg1aElR3/view?usp=sharing';
   static const String guvi =
       'https://www.guvi.in/share-certificate/s715H5e079Ok33108A';
   static const String udemy =
