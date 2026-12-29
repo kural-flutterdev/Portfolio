@@ -9,7 +9,7 @@ class AppUrls {
       'https://github.com/Kural002/weather_application';
   static const String portfolio = 'https://github.com/Kural002/Portfolio';
   static const String resume =
-      'https://drive.google.com/file/d/1wmejUApcyiergg1qR0SBsI2YTg1aElR3/view?usp=sharing';
+      'https://drive.google.com/file/d/1R5OijLZOdbq4Omd_Ovh-1bQG0BX8ZzbJ/view?usp=sharing';
   static const String guvi =
       'https://www.guvi.in/share-certificate/s715H5e079Ok33108A';
   static const String udemy =
